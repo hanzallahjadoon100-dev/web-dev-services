@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hanzala | Premium Web Dev & Automation</title>
+    <style>
+        /* --- Cyberpunk / Sleek Dark Theme Variables --- */
+        :root {
+            --bg-main: #0a0c10;
+            --bg-card: #12161f;
+            --bg-nav: rgba(18, 22, 31, 0.85);
+            --accent-glow: #00ffcc;
+            --accent-purple: #9d4edd;
+            --text-main: #e2e8f0;
+            --text-muted: #748094;
+            --border: #1e2638;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-glow);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        /* --- Futuristic Navigation --- */
+        nav {
+            background-color: var(--bg-nav);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            padding: 20px 0;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo span {
+            color: var(--accent-glow);
+            text-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-glow);
+            text-shadow: 0 0 8px rgba(0, 255, 204, 0.4);
+        }
+
+        /* --- Dynamic Page View System --- */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+            padding: 80px 0;
+            min-height: 85vh;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Content Layout Elements --- */
+        .hero-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 0;
+        }
+        .hero-badge {
+            background: rgba(0, 255, 204, 0.06);
+            border: 1px solid rgba(0, 255, 204, 0.2);
+            color: var(--accent-glow);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+        .hero-section h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            color: #fff;
+        }
+        .hero-section h1 span {
+            background: linear-gradient(to right, var(--accent-glow), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-section p {
+            font-size: 19px;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin-bottom: 40px;
+        }
+
+        /* --- CTA Buttons --- */
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn-primary {
+            background: var(--accent-glow);
+            color: #000;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 255, 204, 0.2);
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 255, 204, 0.4);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: var(--text-muted);
+        }
+
+        /* --- Service / Grid Layouts --- */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-header h2 {
+            font-size: 38px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 40px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: linear-gradient(to bottom, var(--accent-glow), var(--accent-purple));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 255, 204, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .card:hover::before {
+            opacity: 1;
+        }
+        .card-icon {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        .card h3 {
+            font-size: 22px;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+        .card p {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* --- Contact Layout --- */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+        @media (max-width: 850px) {
+            .contact-layout { grid-template-columns: 1fr; }
+            .hero-section h1 { font-size: 38px; }
+        }
+        .contact-info h3 {
+            font-size: 24px;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 35px;
+        }
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: inherit;
+            transition: border 0.3s;
+        }
+        .contact-method:hover {
+            border-color: var(--accent-glow);
+        }
+        .method-icon {
+            font-size: 24px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .method-details h4 {
+            color: #fff;
+            font-size: 16px;
+            margin-bottom: 2px;
+        }
+        .method-details p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* --- Interactive Form --- */
+        form {
+            background-color: var(--bg-card);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-glow);
+            box-shadow: 0 0 10px rgba(0, 255, 204, 0.1);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 50px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">Hanzala<span>.</span></div>
+            <div class="nav-links">
+                <a onclick="switchPage('home')" id="nav-home" class="active">Home</a>
+                <a onclick="switchPage('services')" id="nav-services">Services</a>
+                <a onclick="switchPage('portfolio')" id="nav-portfolio">Portfolio</a>
+                <a onclick="switchPage('contact')" id="nav-contact">Hire Me</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- PAGE 1: HOME -->
+        <section id="page-home" class="page active">
+            <div class="hero-section">
+                <div class="hero-badge">Available for Custom Orders</div>
+                <h1>High-Performance <span>Web Development</span> & Automation Scraping</h1>
+                <p>I build elegant frontend experiences and execute complex data extraction systems designed to optimize your workflow and digital presence.</p>
+                <div class="btn-group">
+                    <button class="btn-primary" onclick="switchPage('contact')">Let's Build Something</button>
+                    <button class="btn-secondary" onclick="switchPage('services')">View Capabilities</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 2: SERVICES -->
+        <section id="page-services" class="page">
+            <div class="section-header">
+                <h2>Custom Capabilities</h2>
+                <p>Tailored development options engineered from the ground up.</p>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <h3>Website Development</h3>
+                    <p>Clean structured layouts built with absolute attention to detail, optimized performance, and completely responsive UI elements across all devices.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🕷️</div>
+                    <h3>Web Scraping & Automation</h3>
+                    <p>Advanced script extraction architectures engineered to gather large datasets smoothly, bypassing blocks and delivering clean, structured file outputs.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⚙️</div>
+                    <h3>Custom Dynamic Apps</h3>
+                    <p>Functional, database-driven, or personalized applications designed exactly to address your distinct feature parameters and goals.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: PORTFOLIO -->
+        <section id="page-portfolio" class="page">
+            <div class="section-header">
+                <h2>Featured Projects</h2>
+                <p>A look at recent codebases and client executions.</p>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon">📂</div>
+                    <h3>E-Commerce Interface Concept</h3>
+                    <p>A fast, fluid UI built for optimal consumer conversion rates and elegant layout handling.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📂</div>
+                    <h3>Automated Data Pipeline</h3>
+                    <p>A custom data scraping script engineered to parse thousands of records reliably into clean JSON formats.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 4: HIRE ME / CONTACT -->
+        <section id="page-contact" class="page">
+            <div class="section-header">
+                <h2>Initiate a Project</h2>
+                <p>Reach out directly or send an analytical inquiry brief below.</p>
+            </div>
+            <div class="contact-layout">
+                <div class="contact-info">
+                    <h3>Direct Communications</h3>
+                    <p>Have an explicit requirement or want to chat details right away? Tap below to open an immediate thread.</p>
+                    
+                    <!-- Direct WhatsApp Link Configured -->
+                    <a href="https://wa.me/923275953309?text=Hi%20Hanzala,%20I'm%20interested%20in%20ordering%20a%20website/web%20scraping%20service." target="_blank" class="contact-method">
+                        <div class="method-icon" style="color: #25D366;">💬</div>
+                        <div class="method-details">
+                            <h4>WhatsApp Messaging</h4>
+                            <p>+92 327 5953309</p>
+                        </div>
+                    </a>
+
+                    <!-- Direct Email Link Configured -->
+                    <a href="mailto:hanzallah.jadoon100@gmail.com?subject=Project%20Inquiry" class="contact-method">
+                        <div class="method-icon" style="color: #00ffcc;">✉️</div>
+                        <div class="method-details">
+                            <h4>Direct Email Address</h4>
+                            <p>hanzallah.jadoon100@gmail.com</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div>
+                    <!-- Replace the action string with your unique Formspree key later if you want custom emails from the form -->
+                    <form action="https://formspree.io/f/your_key_here" method="POST">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" required placeholder="Ex. Alexander">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" name="email" required placeholder="name@company.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Required Competency</label>
+                            <select id="service" name="service">
+                                <option value="web-development">Website Development</option>
+                                <option value="web-scraping">Web Scraping & Automation</option>
+                                <option value="other">Other Development Services</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Project Parameters & Specs</label>
+                            <textarea id="message" name="message" rows="5" required placeholder="Detail your project timeline, requirements, and scope here..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%;">Transmit Order Brief</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Hanzala. Built with high performance parameters.</p>
+    </footer>
+
+    <!-- Single Page App Router Logic -->
+    <script>
+        function switchPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Deactivate all navbar links
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(link => link.classList.remove('active'));
+
+            // Activate chosen page and navbar element
+            document.getElementById('page-' + pageId).classList.add('active');
+            document.getElementById('nav-' + pageId).classList.add('active');
+            
+            // Push viewport scroll back to peak elevation seamlessly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
